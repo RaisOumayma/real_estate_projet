@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700&display=swap');
+
+@import "tailwindcss";
+
+.font-cormorant {
+    font-family: 'Cormorant Infant', serif;
+
+}
+.font-mulish {
+    font-family: 'Mulish', sans-serif;
+  
+}
+/* Hero */
+.custom-taille {
+    font-weight: 300;
+    color: rgb(255, 255, 255);
+    font-size: 72px;
+    line-height: 86px;
+}
+
+.cutom-taille-1 {
+    font-weight: 200;
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    line-height: 36px;
+}
+/* Section1 */
+.cutom-taille-2 {
+    font-weight: 300;
+    color: rgb(40, 21, 6);
+    font-size: 48px;
+    line-height: 58px;
+}
+.cutom-taille-3 {
+    font-weight: 300;
+    color: rgb(25, 25, 25);
+    font-size: 18px;
+    line-height: 36px;
+}
+.cutom-taille-4 {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 14px;
+}
+
+/* Section2 */
+.cutom-taille-5 {
+    font-weight: 300;
+    color: rgb(255, 255, 255);
+    font-size: 48px;
+    line-height: 58px;
+}
+.cutom-taille-6 {
+    font-weight: 300;
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    line-height: 36px;
+}
+/* Section3 */
+.cutom-taille-7 {
+    font-weight: 200;
+    color: rgb(255, 255, 255);
+    font-size: 26px;
+    line-height: 31px;
+}
+.cutom-taille-8 {
+    font-weight: 200;
+    color: rgb(40, 21,6);
+    font-size: 26px;
+    line-height: 31px;
+}
+/* Section4 */
+.cutom-taille-9 {
+    font-weight: 200;
+    color: rgb(25, 25, 25);
+    font-size: 26px;
+    line-height: 31px;
+}
+/* contactinfo */
+.cutom-taille-10 {
+    font-weight: 500;
+    color: rgb(40,21,6);
+    font-size: 26px;
+    line-height: 31px;
+}
+/* contactForm */
+.cutom-taille-11 {
+    font-weight: 300;
+    color: rgb(55,65,81);
+    font-size: 18px;
+    line-height: 36px;
+}
+/* SectionOne */
+.cutom-taille-12 {
+    font-weight: 200;
+    color: rgb(25,25,25);
+    font-size: 18px;
+    line-height: 36px;
+}
+
+/* Floating */
+.floating-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+  }
+  
+  .icon-box {
+    background-color: black;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .icon-box:hover {
+    transform: scale(1.2);
+  }
+  
+  .icon {
+    color: white;
+    font-size: 24px;
+  }
+  
+ 
+
+
