@@ -1,102 +1,160 @@
-import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faAngleDown,
   faBars,
   faTimes,
-} from "@fortawesome/free-solid-svg-icons";
-import logo1 from "../../assets/logo.PNG";
+  faTh,
+  faHome,
+  faBuilding,
+} from '@fortawesome/free-solid-svg-icons';
 
 const menuItems = [
-  { name: "HOME", link: "#" },
-  { name: "OUR STORY", link: "#" },
+  { name: 'Home', link: '/' },
+  { name: 'Our Story', link: '/ourstory' },
   {
-    name: "PROPERTIES",
+    name: 'Properties',
     dropdown: [
-      { name: "Commercial", link: "#" },
-      { name: "Residential", link: "#" },
+      {
+        name: 'Purchase',
+        subItems: [
+          { name: 'All Listings For Sale', link: '/proprieties', icon: faTh },
+        ],
+      },
+      {
+        name: 'Lease',
+        subItems: [
+          { name: 'All Listings To Lease', link: '/proprieties', icon: faTh },
+        ],
+      },
+      {
+        name: 'Market',
+        subItems: [
+          { name: 'Residential', link: '/proprieties', icon: faHome },
+          { name: 'Commercial', link: '/proprieties', icon: faBuilding },
+        ],
+      },
     ],
   },
   {
-    name: "IN THE MEDIA",
+    name: 'In the Media',
     dropdown: [
-      { name: "Press Releases", link: "#" },
-      { name: "Blog", link: "#" },
+      { name: 'Press Articles', link: '#' },
+      { name: 'Our Podcast', link: '#' },
     ],
   },
   {
-    name: "SERVICES",
+    name: 'Services',
     dropdown: [
-      { name: "Other Services" },
-      { name: "Property Management", link: "#" },
-      { name: "See All", link: "#" },
+      {
+        name: 'Other Services',
+        subItems: [
+          { name: 'Property Management', link: '#' },
+          { name: 'See All', link: '#' },
+        ],
+      },
     ],
   },
-  { name: "CONTACT", link: "#" },
+  { name: 'Contact', link: '#' },
 ];
 
 const NavBar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [openSubDropdown, setOpenSubDropdown] = useState(null);
+
+  const handleDropdownClick = (name) => {
+    setOpenDropdown((prev) => (prev === name ? null : name));
+    setOpenSubDropdown(null);
+  };
+
+  const handleSubDropdownClick = (name) => {
+    setOpenSubDropdown((prev) => (prev === name ? null : name));
+  };
 
   return (
     <>
-      <nav className="flex  px-6 py-2 w-full  bg-[#E4DFDC]">
-        {/* Desktop Menu */}
-        <div className="">
-          <img src={logo1} alt="logo" className="w-60 " />
+      <nav className="flex justify-between items-center px-6 py-4 text-2xl text-[#281506] font-medium w-full z-50 bg-transparent">
+        {/* Logo */}
+        <div className="flex items-center">
+          <Link to="/">
+            {/* Remplace '/logo.png' par le chemin correct de ton logo */}
+            <img src="/logo.png" alt="Logo" className="h-10 w-auto" />
+          </Link>
         </div>
-        <div className="flex justify-end items-center font-mulish cutom-taille-3 w-full h-full py-4  bg-[#E4DFDC]">
-          <div className="hidden md:flex gap-5">
-            {menuItems.map((item) =>
-              item.dropdown ? (
-                <div
-                  key={item.name}
-                  className="relative group hover:[color:#9F7D61]"
-                >
-                  <button className="flex items-center gap-1">
-                    {item.name}
-                    <FontAwesomeIcon
-                      icon={faAngleDown}
-                      className="transform transition-transform duration-200 group-hover:rotate-180"
-                    />
-                  </button>
-                  <div className="absolute left-1/2 -translate-x-1/2 mt-2 hidden group-hover:flex flex-col bg-white shadow-lg rounded-md py-2 min-w-[150px] z-50">
-                    {item.dropdown.map((subItem) => (
-                      <a
-                        key={subItem.name}
-                        href={subItem.link}
-                        className="px-4 py-2 font-mulish cutom-taille-3 hover:bg-gray-100"
-                      >
-                        {subItem.name}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <a
-                  key={item.name}
-                  href={item.link}
-                  className="hover:[color:#9F7D61]"
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex gap-10 items-center">
+          {menuItems.map((item) =>
+            item.dropdown ? (
+              <div key={item.name} className="relative">
+                <button
+                  onClick={() => handleDropdownClick(item.name)}
+                  className="flex items-center gap-1 hover:[color:#9F7D61]"
                 >
                   {item.name}
-                </a>
-              )
-            )}
-          </div>
-          {/* Mobile Icon */}
-          <button
-            className="md:hidden text-3xl absolute right-6"
-            onClick={() => setMobileOpen(true)}
-          >
-            <FontAwesomeIcon icon={faBars} />
-          </button>
+                  <FontAwesomeIcon
+                    icon={faAngleDown}
+                    className={`transition-transform duration-200 ${
+                      openDropdown === item.name ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {openDropdown === item.name && (
+                  <div className="absolute top-full left-0 mt-2 bg-white shadow-lg rounded-md py-2 z-50 min-w-[220px]">
+                    {item.dropdown.map((subItem) => (
+                      <div key={subItem.name} className="relative">
+                        <button
+                          onClick={() => handleSubDropdownClick(subItem.name)}
+                          className="w-full text-left px-4 py-2 text-sm text-[#281506] hover:bg-gray-100 flex items-center justify-between"
+                        >
+                          {subItem.name}
+                          {subItem.subItems && (
+                            <FontAwesomeIcon icon={faAngleDown} />
+                          )}
+                        </button>
+
+                        {openSubDropdown === subItem.name && subItem.subItems && (
+                          <div className="mt-1 bg-white shadow-lg rounded-md py-2 min-w-[220px] z-50">
+                            {subItem.subItems.map((linkItem) => (
+                              <Link
+                                key={linkItem.name}
+                                to={linkItem.link}
+                                className="flex items-center gap-2 px-4 py-2 text-sm text-[#281506] hover:bg-gray-100"
+                              >
+                                {linkItem.icon && (
+                                  <FontAwesomeIcon icon={linkItem.icon} />
+                                )}
+                                {linkItem.name}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link key={item.name} to={item.link} className="hover:[color:#9F7D61]">
+                {item.name}
+              </Link>
+            )
+          )}
         </div>
+
+        {/* Mobile menu icon */}
+        <button className="md:hidden text-3xl" onClick={() => setMobileOpen(true)}>
+          <FontAwesomeIcon icon={faBars} />
+        </button>
       </nav>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <div
         className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ${
-          mobileOpen ? "translate-x-0" : "translate-x-full"
+          mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex justify-end p-4">
@@ -104,34 +162,49 @@ const NavBar = () => {
             <FontAwesomeIcon icon={faTimes} />
           </button>
         </div>
-        <div className="flex flex-col gap-4 px-6 ">
+        <div className="flex flex-col gap-4 px-6">
           {menuItems.map((item) =>
             item.dropdown ? (
-              <details key={item.name} className="group">
+              <details key={item.name}>
                 <summary className="cursor-pointer flex justify-between items-center hover:[color:#9F7D61]">
                   {item.name}
                   <FontAwesomeIcon icon={faAngleDown} />
                 </summary>
                 <div className="ml-4 mt-2 flex flex-col gap-1">
                   {item.dropdown.map((subItem) => (
-                    <a
-                      key={subItem.name}
-                      href={subItem.link}
-                      className="font-mulish cutom-taille-3 text-base hover:[color:#9F7D61]"
-                    >
-                      {subItem.name}
-                    </a>
+                    <details key={subItem.name}>
+                      <summary className="cursor-pointer flex justify-between items-center text-sm hover:[color:#9F7D61]">
+                        {subItem.name}
+                        {subItem.subItems && <FontAwesomeIcon icon={faAngleDown} />}
+                      </summary>
+                      {subItem.subItems && (
+                        <div className="ml-4 mt-1 flex flex-col gap-1">
+                          {subItem.subItems.map((linkItem) => (
+                            <Link
+                              key={linkItem.name}
+                              to={linkItem.link}
+                              className="flex items-center gap-2 text-[#281506] text-sm hover:[color:#9F7D61]"
+                            >
+                              {linkItem.icon && (
+                                <FontAwesomeIcon icon={linkItem.icon} />
+                              )}
+                              {linkItem.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </details>
                   ))}
                 </div>
               </details>
             ) : (
-              <a
+              <Link
                 key={item.name}
-                href={item.link}
+                to={item.link}
                 className="text-[#281506] text-lg hover:[color:#9F7D61]"
               >
                 {item.name}
-              </a>
+              </Link>
             )
           )}
         </div>
