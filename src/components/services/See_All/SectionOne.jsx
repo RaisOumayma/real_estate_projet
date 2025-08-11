@@ -58,7 +58,7 @@ const SectionOne = () => {
   return (
     <div className=" w-full bg-[#E4DFDC] mx-auto px-4 py-20 mb-20 text-left">
       <h3 className="font-mulish cutom-taille-12 mb-2 mt-10">
-        BROWN & FERGUSON
+        URBANVISTA
       </h3>
       <h1 className="font-cormorant cutom-taille-2  mb-14">
         YOUR UAE LUXURY SERVICE PARTNERS

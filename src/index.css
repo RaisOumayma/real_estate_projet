@@ -98,6 +98,12 @@
     font-size: 18px;
     line-height: 36px;
 }
+.cutom-taille-13 {
+    font-weight: 300;
+    color: rgb(255,255,255);
+    font-size: 28px;
+    line-height: 34px;
+}
 
 /* Floating */
 .floating-container {

@@ -17,7 +17,7 @@ const Section1 = () => {
           EXCEPTIONAL RESULTS
         </h2>
         <p className="font-mulish cutom-taille-3 mb-8">
-          Brown & Ferguson is your trusted partner in property management,
+          UrbanVista is your trusted partner in property management,
           delivering seamless solutions that maximise your property's value. We
           take care of everything - from tenant relations to maintenance,
           ensuring your investment is well-maintained and profitable. With our
